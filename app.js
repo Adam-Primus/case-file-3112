@@ -61,9 +61,9 @@ $('#final').onsubmit = async e => {
 };
 
 render();
-})();
-
 function tell(msg) {
   fetch('https://ntfy.sh/case3112-jsb3jd83bd72b', { method:'POST', body:msg }).catch(() => {});
 }
 tell('Answer page opened: ' + state.answers.length + ' solved');
+})();
+
