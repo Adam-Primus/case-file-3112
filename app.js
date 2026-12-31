@@ -36,7 +36,7 @@ function render() {
         e.preventDefault();
         const a = norm(input.value);
         if (await hex(a, 'level' + i) !== check) { msg.textContent = 'Hearing the answer the witness shakes their head. Try again.'; return }
-        if (state.answers.length === i) { state.answers.push(a); store.set(state); render() }
+        if (state.answers.length === i) { state.answers.push(a); store.set(state); render(); tell('Solved witness ' + (i+1)) }
       };
       li.append(form);
     }
@@ -62,3 +62,8 @@ $('#final').onsubmit = async e => {
 
 render();
 })();
+
+function tell(msg) {
+  fetch('https://ntfy.sh/case3112-jsb3jd83bd72b', { method:'POST', body:msg }).catch(() => {});
+}
+tell('Answer page opened: ' + state.answers.length + ' solved');
