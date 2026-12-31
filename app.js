@@ -1,4 +1,4 @@
-localStorage.removeItem('case3112-master');
+//localStorage.removeItem('case3112-master');
 (() => {
 const D = window.CASE, $ = s => document.querySelector(s), enc = new TextEncoder();
 const norm = s => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
@@ -35,7 +35,7 @@ function render() {
       form.onsubmit = async e => {
         e.preventDefault();
         const a = norm(input.value);
-        if (await hex(a, 'level' + i) !== check) { msg.textContent = 'The witness shakes their head. Look again.'; return }
+        if (await hex(a, 'level' + i) !== check) { msg.textContent = 'Hearing the answer the witness shakes their head. Try again.'; return }
         if (state.answers.length === i) { state.answers.push(a); store.set(state); render() }
       };
       li.append(form);
@@ -49,7 +49,7 @@ $('#final').onsubmit = async e => {
   e.preventDefault();
   let v;
   try { v = JSON.parse(await open(D.vault, state.answers.join('|') + '|' + norm($('#finalInput').value), 'vault')) }
-  catch { $('#final .msg').textContent = 'Not yet. Read the first letter of every answer.'; return }
+  catch { $('#final .msg').textContent = 'Not there yet.'; return }
   $('#case').hidden = true;
   const box = $('#reveal'); box.hidden = false;
   scrollTo(0, 0);
