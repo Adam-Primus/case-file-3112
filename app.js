@@ -56,11 +56,28 @@ $('#final').onsubmit = async e => {
   const add = (node, t) => new Promise(r => setTimeout(() => { box.append(node); node.scrollIntoView({ block:'nearest', behavior:'smooth' }); r() }, t));
   for (const line of v.reveal) await add(el('p', { className:'line', textContent:line }), 1800);
   await add(el('h2', { textContent:'Case closed. The missing woman has been found.' }), 2500);
-  for (const s of v.secrets) await add(el('div', { className:'note' }, el('strong', { textContent:s.title + '\n' }), s.text), 1500);
-  for (const p of v.photos) await add(el('div', { className:'note' }, el('img', { src:p.src, alt:p.caption }), p.caption), 1500);
+  for (const s of v.secrets.slice(0, 3)) await add(el('div', { className:'note' }, el('strong', { textContent:s.title + '\n' }), s.text), 3500);
+  await turnGlass(add);
 };
 
-render();
+async function turnGlass(add) {
+  const wait = t => new Promise(r => setTimeout(r, t));
+  const win = $('#window');
+  await wait(5000);
+  win.scrollIntoView({ block:'center', behavior:'smooth' });
+  await wait(1200);
+  win.classList.add('flicker');
+  await wait(2400);
+  win.classList.remove('flicker');
+  win.querySelectorAll('i').forEach(p => p.classList.remove('lit'));
+  await wait(1500);
+  document.body.classList.add('glass');
+  await wait(3500);
+  await add(el('h2', { textContent:'The Other Side of the Glass' }), 500);
+  await add(el('p', { className:'line', textContent:'Case 3113 opens soon.' }), 2000);
+}
+  
+  render();
 function tell(msg) {
   new Image().src = 'https://ntfy.sh/case3112-jsb3jd83bd72b/publish?message=' + encodeURIComponent(msg) + '&t=' + Date.now();
 }
