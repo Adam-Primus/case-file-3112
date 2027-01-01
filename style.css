@@ -31,10 +31,14 @@ button.quiet{background:none;color:var(--text)}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.flicker i{animation:flicker .6s steps(2,jump-none) 4}
+.flicker i{animation:flicker 1.6s ease-in-out 4}
 @keyframes flicker{50%{background:#222738;box-shadow:none}}
-body{transition:background-color 2s}
-body.glass{background:radial-gradient(circle at 50% 0,#24506e,#050b14 900px)}
-#window i{transition:1.5s}
-body.glass #window i{background:linear-gradient(135deg,#1b2c42 10%,#9cc4e6 45%,#eef8ff 52%,#3b5a78 65%,#14223a);box-shadow:0 0 22px #9fd0ff}
+#window i{position:relative;transition:background 4s,box-shadow 4s}
+#window i::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#1b2c42 10%,#9cc4e6 45%,#eef8ff 52%,#3b5a78 65%,#14223a);opacity:0;transition:opacity 6s}
+body.glass #window i::after{opacity:1}
+body.glass #window i{box-shadow:0 0 22px #9fd0ff}
+body{position:relative;isolation:isolate}
+body::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 0,#24506e,#050b14 900px);opacity:0;transition:opacity 7s}
+body.glass::before{opacity:1}
+.note{transition:background 5s}
 body.glass .note{background:#dbe7f3}
